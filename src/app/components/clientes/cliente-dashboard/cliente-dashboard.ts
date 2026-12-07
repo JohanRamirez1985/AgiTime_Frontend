@@ -578,7 +578,8 @@ export class ClienteDashboard {
         {
           queryParams: {
             emp: this.idEmpresa,
-            rcr: 0
+            rcr: 0,
+            sede: sede?.id
           }
         }
       );

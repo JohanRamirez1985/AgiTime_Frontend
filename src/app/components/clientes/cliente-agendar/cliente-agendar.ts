@@ -137,11 +137,30 @@ export class ClienteAgendar {
     this.route.queryParams.subscribe((params) => {
       this.idRecurso = +params['rcr'];
     });
+    const idSedeUrl = Number(this.route.snapshot.queryParamMap.get('sede'));
     this.validarPromociones();
     this.obtenerRangoParametrizado();
     this.obtenerMensajesCliente();
-    this.obtenerEmpresas();
     this.consultarInfoCliente();
+
+    if (idSedeUrl) {
+      this.cargarSedeDesdeUrl(idSedeUrl);
+    } else {
+      this.obtenerEmpresas();
+    }
+  }
+
+  private cargarSedeDesdeUrl(idSede: number): void {
+    this.sharedServices.obtenerSedesUsuarios(this.idEmpresa.toString()).subscribe({
+      next: (rest: any) => {
+        const sede = (rest?.datos || []).find((s: any) => Number(s.id) === idSede);
+        if (sede) {
+          localStorage.setItem('sedeSeleccionada', JSON.stringify(sede));
+        }
+        this.obtenerEmpresas();
+      },
+      error: () => this.obtenerEmpresas(),
+    });
   }
 
   private validarPromociones(): void {
